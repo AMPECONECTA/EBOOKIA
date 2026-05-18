@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Como Gerar Simulados de Concurso com ChatGPT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Montserrat',sans-serif;
+      background:#050505;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    .container{
+      width:100%;
+      max-width:1200px;
+      margin:auto;
+      padding:0 20px;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      position:relative;
+      background:radial-gradient(circle at top,#1a1a1a 0%, #050505 60%);
+      padding:80px 0;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      width:500px;
+      height:500px;
+      background:#8DFF00;
+      filter:blur(180px);
+      opacity:.15;
+      top:-100px;
+      right:-100px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .badge{
+      display:inline-block;
+      background:#111;
+      border:1px solid #8DFF00;
+      color:#8DFF00;
+      padding:10px 18px;
+      border-radius:999px;
+      font-size:14px;
+      margin-bottom:25px;
+      font-weight:700;
+    }
+
+    h1{
+      font-size:68px;
+      line-height:1;
+      font-weight:900;
+      margin-bottom:25px;
+      text-transform:uppercase;
+    }
+
+    .green{
+      color:#8DFF00;
+    }
+
+    .subtitle{
+      font-size:22px;
+      line-height:1.6;
+      color:#cfcfcf;
+      margin-bottom:35px;
+    }
+
+    .cta{
+      display:inline-block;
+      background:#8DFF00;
+      color:#050505;
+      padding:22px 42px;
+      border-radius:12px;
+      text-decoration:none;
+      font-weight:900;
+      font-size:20px;
+      transition:.3s;
+      box-shadow:0 0 35px rgba(141,255,0,.35);
+    }
+
+    .cta:hover{
+      transform:translateY(-4px);
+    }
+
+    .proof{
+      margin-top:25px;
+      display:flex;
+      gap:25px;
+      flex-wrap:wrap;
+      color:#9d9d9d;
+      font-size:14px;
+    }
+
+    .ebook{
+      position:relative;
+      display:flex;
+      justify-content:center;
+    }
+
+    .ebook img{
+      width:100%;
+      max-width:450px;
+      border-radius:18px;
+      box-shadow:0 0 60px rgba(141,255,0,.15);
+      border:1px solid rgba(141,255,0,.2);
+    }
+
+    section{
+      padding:100px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:52px;
+      font-weight:900;
+      margin-bottom:25px;
+      text-transform:uppercase;
+    }
+
+    .section-subtitle{
+      text-align:center;
+      color:#c5c5c5;
+      max-width:800px;
+      margin:0 auto 70px;
+      font-size:20px;
+      line-height:1.7;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:#101010;
+      border:1px solid rgba(141,255,0,.15);
+      border-radius:20px;
+      padding:35px;
+      transition:.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      border-color:#8DFF00;
+    }
+
+    .card h3{
+      font-size:24px;
+      margin-bottom:15px;
+      color:#8DFF00;
+    }
+
+    .card p{
+      color:#d3d3d3;
+      line-height:1.7;
+    }
+
+    .results{
+      background:#090909;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:25px;
+      margin-top:60px;
+    }
+
+    .stat{
+      text-align:center;
+      padding:40px 20px;
+      background:#111;
+      border-radius:18px;
+      border:1px solid rgba(141,255,0,.15);
+    }
+
+    .stat h2{
+      font-size:52px;
+      color:#8DFF00;
+      margin-bottom:10px;
+    }
+
+    .testimonial-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:25px;
+    }
+
+    .testimonial{
+      background:#111;
+      padding:35px;
+      border-radius:20px;
+      border:1px solid rgba(141,255,0,.12);
+    }
+
+    .testimonial p{
+      color:#e3e3e3;
+      line-height:1.8;
+      margin-bottom:20px;
+    }
+
+    .testimonial strong{
+      color:#8DFF00;
+    }
+
+    .offer{
+      background:linear-gradient(180deg,#101010,#050505);
+      text-align:center;
+    }
+
+    .price-old{
+      text-decoration:line-through;
+      color:#888;
+      font-size:28px;
+      margin-bottom:10px;
+    }
+
+    .price{
+      font-size:88px;
+      font-weight:900;
+      color:#8DFF00;
+      line-height:1;
+      margin-bottom:20px;
+    }
+
+    .bonus-list{
+      max-width:700px;
+      margin:40px auto;
+      text-align:left;
+      display:grid;
+      gap:15px;
+    }
+
+    .bonus-item{
+      background:#111;
+      padding:18px 22px;
+      border-radius:12px;
+      border:1px solid rgba(141,255,0,.12);
+    }
+
+    .guarantee{
+      margin-top:50px;
+      background:#111;
+      border-radius:20px;
+      padding:40px;
+      max-width:800px;
+      margin-left:auto;
+      margin-right:auto;
+      border:1px solid rgba(141,255,0,.15);
+    }
+
+    footer{
+      padding:40px 20px;
+      text-align:center;
+      color:#888;
+      border-top:1px solid rgba(255,255,255,.05);
+    }
+
+    @media(max-width:900px){
+      .hero-grid{
+        grid-template-columns:1fr;
+        text-align:center;
+      }
+
+      h1{
+        font-size:48px;
+      }
+
+      .section-title{
+        font-size:38px;
+      }
+
+      .price{
+        font-size:64px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="container hero-grid">
+
+      <div>
+        <div class="badge">🔥 NOVO MÉTODO PARA CONCURSEIROS</div>
+
+        <h1>
+          COMO GERAR <span class="green">SIMULADOS</span><br>
+          DE CONCURSO<br>
+          COM CHATGPT
+        </h1>
+
+        <p class="subtitle">
+          Aprenda a criar simulados personalizados, questões comentadas e revisões inteligentes usando Inteligência Artificial para acelerar sua aprovação.
+        </p>
+
+        <a href="#oferta" class="cta">QUERO ACESSAR AGORA</a>
+
+        <div class="proof">
+          <span>✔ Acesso imediato</span>
+          <span>✔ Método prático</span>
+          <span>✔ Atualizado</span>
+          <span>✔ Iniciante ao avançado</span>
+        </div>
+      </div>
+
+      <div class="ebook">
+        <img src="capa-ebook.png" alt="Ebook Simulados ChatGPT">
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+
+      <h2 class="section-title">
+        O QUE VOCÊ VAI <span class="green">APRENDER</span>
+      </h2>
+
+      <p class="section-subtitle">
+        Um método moderno para transformar o ChatGPT em uma máquina de simulados profissionais para concursos públicos.
+      </p>
+
+      <div class="cards">
+
+        <div class="card">
+          <h3>Simulados em Segundos</h3>
+          <p>Crie provas completas com dificuldade personalizada e estilo da banca organizadora.</p>
+        </div>
+
+        <div class="card">
+          <h3>Questões Comentadas</h3>
+          <p>Aprenda a gerar explicações automáticas para acelerar sua revisão.</p>
+        </div>
+
+        <div class="card">
+          <h3>Prompts Profissionais</h3>
+          <p>Copie e cole comandos prontos para criar simulados avançados rapidamente.</p>
+        </div>
+
+        <div class="card">
+          <h3>Revisão Inteligente</h3>
+          <p>Use IA para identificar erros, reforçar pontos fracos e melhorar desempenho.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section class="results">
+    <div class="container">
+
+      <h2 class="section-title">
+        RESULTADOS <span class="green">REAIS</span>
+      </h2>
+
+      <p class="section-subtitle">
+        Candidatos estão usando Inteligência Artificial para estudar de forma mais estratégica e ganhar produtividade nos estudos.
+      </p>
+
+      <div class="stats">
+
+        <div class="stat">
+          <h2>3x</h2>
+          <p>Mais velocidade para gerar questões</p>
+        </div>
+
+        <div class="stat">
+          <h2>80%</h2>
+          <p>Menos tempo procurando materiais</p>
+        </div>
+
+        <div class="stat">
+          <h2>24h</h2>
+          <p>Conteúdo disponível imediatamente</p>
+        </div>
+
+        <div class="stat">
+          <h2>+50</h2>
+          <p>Prompts prontos inclusos</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+
+      <h2 class="section-title">
+        O QUE ESTÃO <span class="green">FALANDO</span>
+      </h2>
+
+      <p class="section-subtitle">
+        Veja porque concurseiros estão aderindo ao método de simulados com IA.
+      </p>
+
+      <div class="testimonial-grid">
+
+        <div class="testimonial">
+          <p>
+            “Eu perdia horas procurando questões. Agora gero simulados completos em minutos e consigo revisar muito mais rápido.”
+          </p>
+          <strong>Marcos A. • Área Administrativa</strong>
+        </div>
+
+        <div class="testimonial">
+          <p>
+            “As questões ficaram extremamente parecidas com a banca do meu concurso. Economizei dinheiro e tempo.”
+          </p>
+          <strong>Fernanda R. • Concurso Bancário</strong>
+        </div>
+
+        <div class="testimonial">
+          <p>
+            “O melhor investimento que fiz para estudar usando inteligência artificial. Muito prático.”
+          </p>
+          <strong>Lucas M. • Área Policial</strong>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section class="offer" id="oferta">
+    <div class="container">
+
+      <h2 class="section-title">
+        OFERTA DE <span class="green">LANÇAMENTO</span>
+      </h2>
+
+      <p class="section-subtitle">
+        Acesso completo ao ebook + bônus exclusivos.
+      </p>
+
+      <div class="price-old">De R$49,99</div>
+      <div class="price">R$4,99</div>
+
+      <a href="#" class="cta">QUERO COMEÇAR AGORA</a>
+
+      <div class="bonus-list">
+
+        <div class="bonus-item">🎁 50 Prompts Prontos para Concursos</div>
+        <div class="bonus-item">🎁 Método de Revisão Inteligente</div>
+        <div class="bonus-item">🎁 Cronograma Estratégico de Estudos</div>
+        <div class="bonus-item">🎁 Técnicas para Criar Questões Comentadas</div>
+
+      </div>
+
+      <div class="guarantee">
+        <h3 style="font-size:32px; margin-bottom:20px; color:#8DFF00;">Garantia de 7 Dias</h3>
+
+        <p style="line-height:1.8; color:#d3d3d3; font-size:18px;">
+          Você pode acessar o conteúdo sem risco. Caso o material não seja útil para você, basta solicitar o reembolso dentro do prazo de garantia.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    © 2026 • Como Gerar Simulados de Concurso com ChatGPT • Todos os direitos reservados.
+  </footer>
+
+</body>
+</html>
